@@ -159,7 +159,6 @@ static void *aligned_alloc_locked(size_t alignment, size_t size) {
     return &aligned_region->data;
 }
 
-wasm_export("malloc")
 noinline void *__malloc(size_t size) {
     lock_heap();
     void *result = malloc_locked(size);
@@ -167,7 +166,6 @@ noinline void *__malloc(size_t size) {
     return result;
 }
 
-wasm_export("free")
 noinline void __free(void *pointer) {
     lock_heap();
     free_locked(pointer);

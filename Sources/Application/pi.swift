@@ -1,4 +1,7 @@
+#if os(none)
 @_expose(wasm, "pi")
+@_cdecl("pi")
+#endif
 @inline(never)
 func pi(iterations: UInt) -> Double {
     var quarter = 0.0

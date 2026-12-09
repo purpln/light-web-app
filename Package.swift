@@ -7,6 +7,8 @@ let linkerSettings: [LinkerSetting] = [
     .unsafeFlags([
         "-Xclang-linker", "-nostdlib",
         "-Xlinker", "--allow-undefined-file=symbols", //symbols that linker lacks
+        "-Xlinker", "--export=malloc",
+        "-Xlinker", "--export=free",
     ]),
 ]
 #else

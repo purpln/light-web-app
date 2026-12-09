@@ -18,5 +18,3 @@ build:
 		-Xlinker --max-memory=4294967296
 	
 	wasm-strip .build/release/Application.wasm -o Web/app.wasm;
-#cp .build/release/Application.wasm Web/app.wasm;
-	
